@@ -1,0 +1,11 @@
+sentence-transformers>=2.7.0
+faiss-cpu>=1.8.0
+ranx>=0.3.20
+transformers>=4.44.0
+accelerate>=0.33.0
+bitsandbytes>=0.43.0
+pyyaml>=6.0.1
+pandas>=2.2.0
+numpy>=1.26.0
+tqdm>=4.66.0
+matplotlib>=3.8.0

@@ -1,0 +1,33 @@
+seed: 42
+
+data:
+  # Directory containing corpus.jsonl, val_queries.jsonl, test_queries.jsonl
+  # (extracted from a single domain of Bassani et al., 2022)
+  data_dir: "data/bassani_subset"
+  max_val_queries: 50
+  max_test_queries: 200
+  history_limit: 5
+
+models:
+  bi_encoder: "BAAI/bge-base-en-v1.5"
+  bge_query_instruction: "Represent this sentence for searching relevant passages: "
+  slm_name: "Qwen/Qwen2.5-3B-Instruct"
+  use_4bit: false
+  max_new_tokens: 90
+  temperature: 0.5
+
+hyde:
+  k_docs: 5
+  k_ablation: [1, 3, 5]
+
+retrieval:
+  top_k: 20
+  fusion_alphas: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+
+paths:
+  hyde_cache: "outputs/hyde_search_cache.json"
+  results_csv: "outputs/results.csv"
+  ablation_k_csv: "outputs/ablation_k.csv"
+  ablation_alpha_csv: "outputs/ablation_alpha.csv"
+  significance_txt: "outputs/significance_report.txt"
+  qualitative_json: "outputs/qualitative_examples.json"
